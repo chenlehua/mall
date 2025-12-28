@@ -1,0 +1,245 @@
+后台管理系统项目目录结构（一体化方案）
+========================================
+
+mall-admin/                          # 后台管理系统项目根目录（一体化方案）
+│
+├── client/                          # 前端部分（Vue.js）
+│   │
+│   ├── public/                      # 静态资源目录
+│   │   ├── index.html               # HTML入口文件
+│   │   └── favicon.ico              # 网站图标
+│   │
+│   ├── src/                         # 前端源代码目录
+│   │
+│   ├── assets/                      # 静态资源
+│   │   ├── images/                  # 图片
+│   │   ├── styles/                  # 样式文件
+│   │   └── fonts/                   # 字体文件
+│   │
+│   ├── components/                  # Vue组件目录
+│   │   ├── common/                  # 公共组件
+│   │   │   ├── Header.vue           # 头部组件
+│   │   │   ├── Sidebar.vue          # 侧边栏组件
+│   │   │   ├── Breadcrumb.vue       # 面包屑导航
+│   │   │   └── ...                  # 其他公共组件
+│   │   │
+│   │   └── ...                      # 其他业务组件
+│   │
+│   ├── views/                       # 页面视图目录
+│   │   ├── Login.vue                # 登录页
+│   │   ├── Dashboard.vue            # 首页/仪表盘
+│   │   │
+│   │   ├── Banner/                  # 轮播图管理
+│   │   │   ├── BannerList.vue       # 轮播图列表
+│   │   │   └── BannerEdit.vue       # 轮播图编辑
+│   │   │
+│   │   ├── Category/                # 分类管理
+│   │   │   ├── CategoryList.vue     # 分类列表
+│   │   │   └── CategoryEdit.vue     # 分类编辑
+│   │   │
+│   │   ├── Goods/                   # 商品管理
+│   │   │   ├── GoodsList.vue        # 商品列表
+│   │   │   └── GoodsEdit.vue        # 商品编辑
+│   │   │
+│   │   ├── Order/                   # 订单管理
+│   │   │   ├── OrderList.vue        # 订单列表
+│   │   │   └── OrderDetail.vue      # 订单详情
+│   │   │
+│   │   └── Stats/                   # 数据统计
+│   │       ├── SalesStats.vue       # 销售统计
+│   │       └── OrderStats.vue       # 订单统计
+│   │
+│   ├── router/                      # 路由配置
+│   │   └── index.js                 # 路由定义文件
+│   │
+│   ├── store/                       # Vuex状态管理（如使用）
+│   │   ├── index.js                 # Store入口
+│   │   ├── modules/                 # Store模块
+│   │   │   ├── user.js              # 用户状态
+│   │   │   └── ...                  # 其他状态模块
+│   │
+│   ├── api/                         # API接口目录
+│   │   ├── index.js                 # API配置（基础URL等）
+│   │   ├── admin.js                 # 管理员相关API
+│   │   ├── banner.js                # 轮播图相关API
+│   │   ├── category.js              # 分类相关API
+│   │   ├── goods.js                 # 商品相关API
+│   │   ├── order.js                 # 订单相关API
+│   │   └── stats.js                 # 统计相关API
+│   │
+│   ├── utils/                       # 工具函数目录
+│   │   ├── request.js               # HTTP请求封装（axios）
+│   │   ├── auth.js                  # 认证相关（token处理）
+│   │   ├── util.js                  # 通用工具函数
+│   │   └── validate.js              # 表单验证工具
+│   │
+│   ├── App.vue                      # 根组件
+│   ├── main.js                      # 应用入口文件
+│   │
+│   └── permission.js                # 权限控制（路由守卫）
+│
+├── server/                          # 后端部分（Node.js + Express）
+│   │
+│   ├── config/                      # 配置文件目录
+│   │   ├── database.js              # 数据库配置
+│   │   ├── config.js                # 应用配置（端口、密钥等）
+│   │   └── session.js               # Session配置
+│   │
+│   ├── controllers/                 # 控制器目录
+│   │   ├── admin.controller.js      # 管理员登录
+│   │   ├── banner.controller.js     # 轮播图管理
+│   │   ├── category.controller.js   # 分类管理
+│   │   ├── goods.controller.js      # 商品管理
+│   │   ├── order.controller.js      # 订单管理
+│   │   └── stats.controller.js      # 数据统计
+│   │
+│   ├── models/                      # 数据模型目录
+│   │   ├── admin.model.js           # 管理员模型
+│   │   ├── banner.model.js          # 轮播图模型
+│   │   ├── category.model.js        # 分类模型
+│   │   ├── goods.model.js           # 商品模型
+│   │   ├── order.model.js           # 订单模型
+│   │   └── ...                      # 其他模型
+│   │
+│   ├── routes/                      # 路由目录
+│   │   ├── index.js                 # 路由入口
+│   │   ├── admin.routes.js          # 管理员路由
+│   │   ├── banner.routes.js         # 轮播图路由
+│   │   ├── category.routes.js       # 分类路由
+│   │   ├── goods.routes.js          # 商品路由
+│   │   ├── order.routes.js          # 订单路由
+│   │   └── stats.routes.js          # 统计路由
+│   │
+│   ├── middleware/                  # 中间件目录
+│   │   ├── auth.middleware.js       # 认证中间件（验证Session）
+│   │   ├── errorHandler.middleware.js # 错误处理中间件
+│   │   └── validator.middleware.js  # 参数验证中间件
+│   │
+│   ├── utils/                       # 工具函数目录
+│   │   ├── db.js                    # 数据库连接
+│   │   ├── crypto.js                # 加密工具（密码加密）
+│   │   ├── logger.js                # 日志工具
+│   │   └── upload.js                # 文件上传工具
+│   │
+│   ├── public/                      # 静态文件目录（上传的文件）
+│   │   └── uploads/                 # 上传的文件（图片等）
+│   │       ├── goods/               # 商品图片
+│   │       ├── category/            # 分类图片
+│   │       └── banner/              # 轮播图
+│   │
+│   ├── logs/                        # 日志目录
+│   │   ├── error.log                # 错误日志
+│   │   └── access.log               # 访问日志
+│   │
+│   ├── app.js                       # Express应用入口文件
+│   ├── server.js                    # 服务器启动文件
+│   │
+│   └── package.json                 # 后端依赖配置
+│
+├── .env                             # 环境变量文件
+├── .gitignore                       # Git忽略文件
+├── README.md                        # 项目说明文档
+└── ...                              # 其他配置文件
+
+
+注意：这是一个一体化方案项目
+----------------------------------------
+- client/ 目录包含前端代码（Vue.js + Element UI）
+- server/ 目录包含后端代码（Node.js + Express）
+- 前后端在同一个项目中，生产环境运行在同一个服务内
+- 开发时：前端和后端可以分别运行，前端通过代理连接后端（便于开发调试）
+- 生产时：前端构建后，由后端Express服务提供静态文件服务，前后端必须在同一个服务内运行
+- 用户访问同一个域名和端口，既访问前端页面，也调用后端 /admin/* 接口
+
+
+目录说明：
+----------------------------------------
+
+client/ (前端部分)
+  - 包含Vue.js前端代码
+  - public/ - 静态资源目录，index.html是应用入口
+  - src/ - 源代码目录
+    * assets/ - 静态资源文件（图片、样式、字体等）
+    * components/ - Vue组件（common/为公共组件）
+    * views/ - 页面视图，对应路由的页面组件
+    * router/ - 路由配置
+    * store/ - Vuex状态管理（如使用）
+    * api/ - API接口封装，调用后端 /admin/* 接口
+    * utils/ - 工具函数
+      - request.js - 封装axios请求
+      - auth.js - Session/Cookie处理（由后端Session管理）
+      - util.js - 通用工具函数
+
+server/ (后端部分)
+  - 包含Node.js + Express后端代码
+  - config/ - 配置文件（数据库、应用配置、Session配置）
+  - controllers/ - 控制器，处理业务逻辑
+  - models/ - 数据模型，定义数据库表结构
+  - routes/ - 路由定义，映射到控制器（/admin/* 接口）
+  - middleware/ - 中间件（认证、错误处理、参数验证）
+  - utils/ - 工具函数（数据库连接、加密、日志、文件上传）
+  - public/ - 静态文件目录（生产环境）
+    * 前端构建后的文件（dist目录内容）应该放在这里
+    * Express配置静态文件中间件：app.use(express.static('public'))
+    * 确保 /admin/* 路由在静态文件中间件之前定义
+  - public/uploads/ - 上传的文件存储目录（用户上传的图片等）
+  - logs/ - 日志文件
+  - app.js - Express应用入口（配置静态文件服务和API路由）
+  - server.js - 服务器启动文件
+
+
+项目运行说明：
+----------------------------------------
+
+开发环境（一体化方案）：
+  
+  开发模式：前后端分别运行（便于开发调试）
+    1. 启动后端服务：
+       cd server
+       npm install
+       npm start 或 node server.js
+       # 后端服务运行在 http://localhost:3000（或其他端口）
+    
+    2. 启动前端开发服务器：
+       cd client
+       npm install
+       npm run serve
+       # 前端开发服务器运行在 http://localhost:8080
+       # 在 vue.config.js 中配置代理，将 /admin/* 请求代理到后端服务
+  
+  注意：开发时可以分开运行，但生产环境必须在同一个服务内运行
+
+生产环境（一体化运行）：
+  
+  1. 构建前端：
+     cd client
+     npm run build
+     # 构建后的文件在 client/dist/ 目录
+  
+  2. 将前端构建文件复制到后端：
+     # 将 client/dist/ 目录中的所有文件复制到 server/public/ 目录
+     # 或者配置构建输出目录直接输出到 server/public/
+  
+  3. 配置后端静态文件服务：
+     # 在 server/app.js 中配置 Express 静态文件中间件
+     # app.use(express.static('public'))
+     # 确保 /admin/* 接口路由在静态文件中间件之前定义
+  
+  4. 启动后端服务：
+     cd server
+     npm start 或 node server.js
+     # 服务运行后，访问 http://localhost:3000 即可访问前端页面
+     # 前端页面会自动调用同域名的 /admin/* 接口
+  
+  5. 使用PM2管理进程（生产环境）：
+     pm2 start server.js --name mall-admin
+     pm2 save
+
+注意：
+  - 这是一个一体化方案项目，包含前端（Vue.js）和后端（Node.js + Express）
+  - 生产环境：前后端必须在同一个服务内运行，后端同时提供前端静态文件和后端API接口
+  - 用户访问同一个域名（如 admin.yourshop.com），既访问前端页面，也调用后端接口
+  - 前端通过axios调用后端 /admin/* 接口（同域请求，无需配置CORS）
+  - 后端使用Session + Cookie进行认证
+  - 后端直接连接MySQL数据库（与后端API服务共享同一数据库）
+

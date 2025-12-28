@@ -1,0 +1,163 @@
+后端API服务项目目录结构
+========================================
+
+mall-api/                            # API服务项目根目录
+│
+├── config/                          # 配置文件目录
+│   ├── database.js                  # 数据库配置
+│   ├── config.js                    # 应用配置（端口、密钥等）
+│   └── env.js                       # 环境变量配置
+│
+├── controllers/                     # 控制器目录（处理业务逻辑）
+│   ├── user.controller.js           # 用户相关接口（小程序用户）
+│   ├── goods.controller.js          # 商品相关接口（查询商品）
+│   ├── category.controller.js       # 分类相关接口（查询分类）
+│   ├── cart.controller.js           # 购物车相关接口
+│   ├── order.controller.js          # 订单相关接口（创建订单、支付等）
+│   ├── address.controller.js        # 地址相关接口
+│   └── banner.controller.js         # 轮播图相关接口（获取轮播图）
+│
+├── models/                          # 数据模型目录（数据库表定义）
+│   ├── user.model.js                # 用户模型（小程序用户）
+│   ├── goods.model.js               # 商品模型
+│   ├── category.model.js            # 分类模型
+│   ├── cart.model.js                # 购物车模型
+│   ├── order.model.js               # 订单模型
+│   ├── orderItem.model.js           # 订单商品模型
+│   ├── address.model.js             # 地址模型
+│   └── banner.model.js              # 轮播图模型
+│
+注意：admin.model.js应该在后台管理系统项目中，这里不需要
+│
+├── routes/                          # 路由目录（定义API路径）
+│   ├── index.js                     # 路由入口
+│   ├── user.routes.js               # 用户路由（/api/user/*）
+│   ├── goods.routes.js              # 商品路由（/api/goods/*）
+│   ├── category.routes.js           # 分类路由（/api/category/*）
+│   ├── cart.routes.js               # 购物车路由（/api/cart/*）
+│   ├── order.routes.js              # 订单路由（/api/order/*）
+│   ├── address.routes.js            # 地址路由（/api/address/*）
+│   └── banner.routes.js             # 轮播图路由（/api/banner/*）
+│
+注意：管理后台的路由应该在后台管理系统项目中，这里不需要
+│
+├── middleware/                      # 中间件目录
+│   ├── auth.middleware.js           # 认证中间件（验证小程序用户token）
+│   ├── errorHandler.middleware.js   # 错误处理中间件
+│   ├── validator.middleware.js      # 参数验证中间件
+│   └── rateLimit.middleware.js      # 限流中间件
+│
+注意：adminAuth.middleware.js应该在后台管理系统项目中，这里不需要
+│
+├── services/                        # 服务层目录（业务逻辑）
+│   ├── user.service.js              # 用户业务逻辑
+│   ├── goods.service.js             # 商品业务逻辑
+│   ├── order.service.js             # 订单业务逻辑
+│   ├── pay.service.js               # 支付业务逻辑
+│   └── ...                          # 其他服务
+│
+├── utils/                           # 工具函数目录
+│   ├── db.js                        # 数据库连接
+│   ├── jwt.js                       # JWT token工具
+│   ├── crypto.js                    # 加密工具
+│   ├── validator.js                 # 数据验证工具
+│   ├── logger.js                    # 日志工具
+│   └── upload.js                    # 文件上传工具
+│
+├── public/                          # 静态文件目录
+│   └── uploads/                     # 上传的文件（图片等）
+│       ├── goods/                   # 商品图片
+│       ├── category/                # 分类图片
+│       ├── banner/                  # 轮播图
+│       └── ...
+│
+├── logs/                            # 日志目录
+│   ├── error.log                    # 错误日志
+│   └── access.log                   # 访问日志
+│
+├── sql/                             # SQL脚本目录
+│   ├── init.sql                     # 数据库初始化脚本
+│   └── ...                          # 其他SQL脚本
+│
+├── app.js                           # 应用入口文件
+├── server.js                        # 服务器启动文件
+│
+├── package.json                     # 项目依赖配置
+├── .env                             # 环境变量文件（不提交到git）
+├── .gitignore                       # Git忽略文件
+└── README.md                        # 项目说明文档
+
+
+目录说明：
+----------------------------------------
+
+config/
+  - 存放所有配置文件
+  - database.js - 数据库连接配置
+  - config.js   - 应用配置（端口号、密钥、API地址等）
+
+controllers/
+  - 控制器层，处理HTTP请求
+  - 接收请求参数，调用service层处理业务，返回响应
+  - 只处理小程序前端相关的接口（/api/*）
+
+models/
+  - 数据模型，定义数据库表结构
+  - 使用ORM框架（如Sequelize）定义表和字段
+  - 注意：不包含admin模型（admin模型在后台管理系统项目中）
+
+routes/
+  - 路由定义，将URL路径映射到对应的controller
+  - 定义API路径和HTTP方法（GET、POST等）
+  - 所有路由路径以 /api/* 开头，为小程序前端提供服务
+
+middleware/
+  - 中间件，在请求处理过程中的拦截器
+  - auth.middleware.js - 验证小程序用户token（JWT）
+  - errorHandler.middleware.js - 统一错误处理
+  - validator.middleware.js - 参数验证
+  - rateLimit.middleware.js - 请求限流
+
+services/
+  - 服务层，处理核心业务逻辑
+  - 与数据库交互，处理复杂业务
+
+utils/
+  - 工具函数
+  - db.js - 数据库连接配置
+  - jwt.js - token生成和验证
+  - crypto.js - 密码加密等
+
+public/uploads/
+  - 存放上传的静态文件（图片等）
+  - 需要在配置中设置静态文件访问路径
+
+logs/
+  - 日志文件
+  - 记录错误和访问日志
+
+sql/
+  - 数据库SQL脚本
+  - 用于初始化数据库表结构
+
+app.js
+  - 应用主文件，配置Express应用
+  - 注册路由、中间件等
+
+server.js
+  - 服务器启动文件
+  - 启动HTTP服务，监听端口
+
+package.json
+  - 项目依赖包配置
+  - 主要依赖：express、mysql2/sequelize、jsonwebtoken等
+  - 注意：不需要express-session（Session用于后台管理系统，不使用JWT）
+
+项目说明：
+----------------------------------------
+- 此项目专门为微信小程序前端提供API服务
+- 所有接口路径以 /api/* 开头
+- 使用JWT Token进行用户认证（小程序用户）
+- 与后台管理系统共享同一个MySQL数据库
+- 不包含管理后台相关的接口和代码（管理后台有独立的项目）
+

@@ -1,0 +1,130 @@
+微信小程序前端项目目录结构
+========================================
+
+mall-miniprogram/                    # 小程序项目根目录
+│
+├── pages/                           # 页面目录
+│   ├── index/                       # 首页
+│   │   ├── index.js                 # 页面逻辑
+│   │   ├── index.json               # 页面配置
+│   │   ├── index.wxml               # 页面结构
+│   │   └── index.wxss               # 页面样式
+│   │
+│   ├── category/                    # 分类页
+│   │   ├── category.js
+│   │   ├── category.json
+│   │   ├── category.wxml
+│   │   └── category.wxss
+│   │
+│   ├── category-list/               # 分类列表页
+│   │   ├── category-list.js
+│   │   ├── category-list.json
+│   │   ├── category-list.wxml
+│   │   └── category-list.wxss
+│   │
+│   ├── category-goods/              # 分类商品列表页
+│   │   ├── category-goods.js
+│   │   ├── category-goods.json
+│   │   ├── category-goods.wxml
+│   │   └── category-goods.wxss
+│   │
+│   ├── goods-detail/                # 商品详情页
+│   │   ├── goods-detail.js
+│   │   ├── goods-detail.json
+│   │   ├── goods-detail.wxml
+│   │   └── goods-detail.wxss
+│   │
+│   ├── cart/                        # 购物车页
+│   │   ├── cart.js
+│   │   ├── cart.json
+│   │   ├── cart.wxml
+│   │   └── cart.wxss
+│   │
+│   ├── order-confirm/               # 订单确认页
+│   │   ├── order-confirm.js
+│   │   ├── order-confirm.json
+│   │   ├── order-confirm.wxml
+│   │   └── order-confirm.wxss
+│   │
+│   ├── order-list/                  # 订单列表页
+│   │   ├── order-list.js
+│   │   ├── order-list.json
+│   │   ├── order-list.wxml
+│   │   └── order-list.wxss
+│   │
+│   ├── address-list/                # 收货地址列表页
+│   │   ├── address-list.js
+│   │   ├── address-list.json
+│   │   ├── address-list.wxml
+│   │   └── address-list.wxss
+│   │
+│   ├── address-edit/                # 收货地址编辑页
+│   │   ├── address-edit.js
+│   │   ├── address-edit.json
+│   │   ├── address-edit.wxml
+│   │   └── address-edit.wxss
+│   │
+│   └── my/                          # 我的页面
+│       ├── my.js
+│       ├── my.json
+│       ├── my.wxml
+│       └── my.wxss
+│
+├── components/                      # 组件目录
+│   ├── goods-item/                  # 商品项组件
+│   │   ├── goods-item.js
+│   │   ├── goods-item.json
+│   │   ├── goods-item.wxml
+│   │   └── goods-item.wxss
+│   │
+│   └── ...                          # 其他公共组件
+│
+├── utils/                           # 工具函数目录
+│   ├── api.js                       # API请求封装
+│   ├── auth.js                      # 登录认证相关
+│   ├── util.js                      # 通用工具函数
+│   └── config.js                    # 配置文件（API地址等）
+│
+├── images/                          # 图片资源目录
+│   ├── icons/                       # 图标
+│   └── ...                          # 其他图片
+│
+├── app.js                           # 小程序入口文件
+├── app.json                         # 小程序全局配置
+├── app.wxss                         # 小程序全局样式
+│
+├── project.config.json              # 项目配置文件
+└── sitemap.json                     # 站点地图配置
+
+
+目录说明：
+----------------------------------------
+
+pages/
+  - 存放所有页面，每个页面包含4个文件：
+    * .js   - 页面逻辑代码
+    * .json - 页面配置文件
+    * .wxml - 页面结构（类似HTML）
+    * .wxss - 页面样式（类似CSS）
+
+components/
+  - 存放可复用的组件，结构与页面类似
+
+utils/
+  - api.js      - 封装所有API请求函数
+  - auth.js     - 处理用户登录、token存储等
+  - util.js     - 通用工具函数（格式化时间、价格等）
+  - config.js   - 配置文件（API服务器地址、AppID等）
+
+images/
+  - 存放图片资源
+
+app.js
+  - 小程序入口文件，处理全局逻辑
+
+app.json
+  - 小程序全局配置（页面路径、窗口样式、底部导航等）
+
+app.wxss
+  - 全局样式文件
+
